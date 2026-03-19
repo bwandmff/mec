@@ -1,0 +1,25 @@
+# Build artifacts
+build/
+bin/
+*.o
+*.a
+*.so
+
+# External libraries (keep source)
+ext/paho.mqtt.c/src/*.c
+ext/paho.mqtt.c/src/*.h
+ext/paho.mqtt.c/build/
+
+# Editor
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

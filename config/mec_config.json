@@ -1,0 +1,84 @@
+{
+  "server": {
+    "log_level": "INFO",
+    "log_file": "/var/log/mec/mec.log"
+  },
+ 
+  "sensors": [
+    {
+      "id": "radar_01",
+      "type": "radar",
+      "protocol": "can",
+      "params": {
+        "device": "/dev/ttyUSB0",
+        "baudrate": 115200
+      },
+      "enabled": true,
+      "timeout_ms": 5000
+    },
+    {
+      "id": "camera_01", 
+      "type": "camera",
+      "protocol": "rtsp",
+      "params": {
+        "url": "rtsp://192.168.1.100:554/stream"
+      },
+      "enabled": true,
+      "timeout_ms": 3000
+    },
+    {
+      "id": "lidar_01",
+      "type": "lidar",
+      "protocol": "tcp",
+      "params": {
+        "ip": "192.168.1.200",
+        "port": 2368
+      },
+      "enabled": false,
+      "timeout_ms": 1000
+    }
+  ],
+ 
+  "distribution": {
+    "tcp": {
+      "enabled": true,
+      "bind_ip": "0.0.0.0",
+      "port": 9001,
+      "max_connections": 100,
+      "keepalive": true
+    },
+    "udp": {
+      "enabled": true,
+      "bind_ip": "0.0.0.0",
+      "port": 9002,
+      "buffer_size": 65536,
+      "multicast_enable": false,
+      "multicast_group": "239.255.255.250"
+    },
+    "mqtt": {
+      "enabled": false,
+      "broker_url": "tcp://mqtt.broker.com",
+      "broker_port": 1883,
+      "client_id": "mec_client_001",
+      "username": "",
+      "password": "",
+      "pub_topic": "traffic/sensors/{sensor_id}",
+      "sub_topic": "traffic/control",
+      "qos": 1,
+      "keepalive": 60,
+      "tls_enable": false
+    }
+  },
+ 
+  "processing": {
+    "fusion": {
+      "enabled": true,
+      "method": "kalman"
+    },
+    "filter": {
+      "enabled": true,
+      "method": "moving_average",
+      "window_size": 5
+    }
+  }
+}
